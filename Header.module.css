@@ -1,0 +1,83 @@
+.header {
+  height: var(--header-h);
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-gold);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(12px);
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.breadcrumbHome {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.breadcrumbSep {
+  color: var(--text-muted);
+}
+
+.breadcrumbCurrent {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.iconBtn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: none;
+  color: var(--text-secondary);
+  font-size: 15px;
+  transition: all var(--transition);
+  cursor: pointer;
+}
+
+.iconBtn:hover {
+  border-color: var(--gold-border);
+  color: var(--gold);
+}
+
+.btnGold {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  background: linear-gradient(135deg, var(--gold) 0%, #8B6914 100%);
+  color: #060D1A;
+  box-shadow: 0 2px 12px rgba(201,168,76,0.35);
+  transition: all var(--transition);
+  text-decoration: none;
+}
+
+.btnGold:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 18px rgba(201,168,76,0.45);
+}

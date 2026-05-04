@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* QST Certificate Manager — Global Styles */
+
+:root {
+  --bg-primary:   #060D1A;
+  --bg-secondary: #0C1830;
+  --bg-card:      #0F1F38;
+  --bg-sidebar:   #070E1C;
+  --bg-input:     #0A1628;
+  --bg-hover:     #132444;
+
+  --gold:         #C9A84C;
+  --gold-light:   #E8C46A;
+  --gold-dim:     rgba(201,168,76,.15);
+  --gold-border:  rgba(201,168,76,.22);
+  --gold-glow:    rgba(201,168,76,.08);
+
+  --blue:         #1D5FA8;
+  --blue-light:   #2472C8;
+
+  --text-primary:   #D8E8F8;
+  --text-secondary: #7A9AB8;
+  --text-muted:     #3E5570;
+
+  --success:  #16A34A;
+  --error:    #DC2626;
+  --warning:  #D97706;
+
+  --border:       rgba(255,255,255,.06);
+  --border-gold:  rgba(201,168,76,.2);
+  --radius-sm:    8px;
+  --radius:       12px;
+  --radius-lg:    18px;
+
+  --shadow:     0 4px 20px rgba(0,0,0,.4);
+  --shadow-lg:  0 20px 60px rgba(0,0,0,.55);
+  --shadow-gold: 0 0 24px rgba(201,168,76,.15);
+
+  --sidebar-w: 260px;
+  --header-h:  64px;
+  --transition: 180ms ease;
+}
+
+[data-theme="light"] {
+  --bg-primary:   #F0F4FA;
+  --bg-secondary: #E4ECF5;
+  --bg-card:      #FFFFFF;
+  --bg-sidebar:   #0C1830;
+  --bg-input:     #EAF0F8;
+  --bg-hover:     #DDE8F5;
+  --text-primary:   #0D1B2E;
+  --text-secondary: #3A5470;
+  --text-muted:     #8AA0B8;
+  --border:         rgba(0,0,0,.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+/* Utilities */
+.glass {
+  background: rgba(15, 31, 56, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-gold);
+}
+
+.gold-gradient {
+  background: linear-gradient(135deg, var(--gold) 0%, #8B6914 100%);
+}
+
+.text-gold { color: var(--gold); }
+.text-muted { color: var(--text-muted); }
+
+/* Utility Classes */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.flex-1 { flex: 1; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.min-h-screen { min-height: 100vh; }
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

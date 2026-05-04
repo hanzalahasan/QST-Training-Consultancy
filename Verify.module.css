@@ -1,0 +1,86 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-primary);
+  background-image: radial-gradient(ellipse at 60% 40%, #0c1f38 0%, #060d1a 70%);
+  padding: 24px;
+}
+
+.card {
+  width: 100%;
+  max-width: 560px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.55), 0 0 40px rgba(201,168,76,0.07);
+  text-align: center;
+}
+
+.logoMark {
+  width: 52px; height: 52px;
+  background: linear-gradient(135deg, var(--gold) 0%, #8B6914 100%);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-cormorant);
+  font-weight: 700; font-size: 22px; color: #060D1A;
+  margin: 0 auto 20px;
+  box-shadow: 0 4px 16px rgba(201,168,76,0.5);
+}
+
+.divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+  opacity: 0.3;
+  margin: 0 0 24px;
+}
+
+.loadingSpinner {
+  width: 36px; height: 36px;
+  border: 3px solid var(--gold-dim);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 16px auto;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.statusBadge {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 10px 22px; border-radius: 99px;
+  font-weight: 700; font-size: 15px; margin-bottom: 10px;
+}
+.valid   { background: rgba(22,163,74,0.12);  color: var(--success); border: 1px solid rgba(22,163,74,0.25); }
+.expired { background: rgba(217,119,6,0.12);  color: var(--warning); border: 1px solid rgba(217,119,6,0.25); }
+.revoked { background: rgba(220,38,38,0.12);  color: var(--error);   border: 1px solid rgba(220,38,38,0.25); }
+
+.statusDesc { font-size: 13px; color: var(--text-secondary); margin-bottom: 24px; }
+
+.title { font-family: var(--font-cormorant); font-size: 30px; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
+.issuer { font-size: 13px; color: var(--text-secondary); margin-bottom: 28px; }
+
+.detailsGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align: left; margin-bottom: 20px; }
+.detailItem { display: flex; align-items: flex-start; gap: 10px; }
+.itemIcon { color: var(--gold); opacity: 0.65; margin-top: 2px; flex-shrink: 0; }
+.itemContent { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.itemLabel { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: 600; }
+.itemValue { font-size: 14px; font-weight: 600; color: var(--text-primary); word-break: break-word; }
+.mono { font-family: monospace; color: var(--gold); font-size: 13px; letter-spacing: 0.5px; }
+
+.scanNote { font-size: 12px; color: var(--text-muted); padding: 10px; background: var(--bg-secondary); border-radius: var(--radius-sm); margin-bottom: 4px; }
+
+.footer { font-size: 12px; color: var(--text-muted); }
+.verifyLink { color: var(--gold); }
+
+.errorState { padding: 10px 0; }
+.errorIcon { color: var(--error); opacity: 0.8; margin: 0 auto 20px; display: block; }
+.text { font-size: 14px; color: var(--text-secondary); margin-bottom: 24px; }
+.backLink { display: inline-flex; align-items: center; gap: 6px; color: var(--gold); font-size: 13px; font-weight: 600; text-decoration: none; }
+.backLink:hover { text-decoration: underline; }
+
+@media (max-width: 480px) {
+  .detailsGrid { grid-template-columns: 1fr; gap: 14px; }
+  .card { padding: 28px 20px; }
+}

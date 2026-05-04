@@ -1,0 +1,47 @@
+.header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; gap: 16px; flex-wrap: wrap; }
+.title { font-family: var(--font-cormorant); font-size: 32px; font-weight: 600; color: var(--text-primary); line-height: 1.1; }
+.subtitle { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+
+.btnOutline { display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; background: none; border: 1px solid var(--border-gold); color: var(--gold); border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; cursor: pointer; transition: all var(--transition); }
+.btnOutline:hover:not(:disabled) { background: var(--gold-dim); }
+.btnOutline:disabled { opacity: 0.5; cursor: not-allowed; }
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.controls { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+.searchWrapper { flex: 1; min-width: 200px; position: relative; }
+.searchIcon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
+.searchInput { width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px 10px 42px; color: var(--text-primary); font-size: 13px; outline: none; transition: border-color var(--transition); }
+.searchInput:focus { border-color: var(--gold-border); }
+.filterSelect { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; color: var(--text-secondary); font-size: 13px; font-weight: 500; outline: none; cursor: pointer; }
+.filterSelect:focus { border-color: var(--gold-border); }
+
+.tableWrapper { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; min-width: 820px; }
+.table th { background: var(--bg-secondary); padding: 11px 16px; text-align: left; font-size: 10.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); border-bottom: 1px solid var(--border); white-space: nowrap; }
+.table td { padding: 13px 16px; font-size: 13px; color: var(--text-secondary); border-bottom: 1px solid var(--border); }
+.certRow:hover td { background: var(--bg-hover); }
+
+.skeletonRow { height: 44px; background: var(--bg-secondary); border-radius: 6px; margin: 2px 0; animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { opacity:0.5; } 50% { opacity:0.8; } }
+
+.candidateInfo { display: flex; flex-direction: column; gap: 2px; }
+.name { font-weight: 600; color: var(--text-primary); font-size: 13.5px; }
+.company { font-size: 11px; color: var(--text-muted); }
+.certNo { font-family: monospace; color: var(--gold); background: var(--gold-dim); padding: 2px 7px; border-radius: 4px; font-size: 12px; letter-spacing: 0.5px; }
+.course { font-weight: 500; color: var(--text-primary); }
+.date { font-size: 12px; white-space: nowrap; }
+
+.badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.valid   { background: rgba(22, 163, 74, 0.12);  color: var(--success); }
+.expired { background: rgba(217, 119, 6, 0.12);  color: var(--warning); }
+.revoked { background: rgba(220, 38, 38, 0.12);  color: var(--error); }
+
+.actions { display: flex; gap: 6px; justify-content: flex-end; }
+.actionBtn { width: 30px; height: 30px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 6px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); cursor: pointer; transition: all var(--transition); flex-shrink: 0; }
+.actionBtn:hover { border-color: var(--gold-border); color: var(--gold); }
+.danger:hover  { border-color: rgba(220,38,38,0.4)!important; color: var(--error)!important; }
+.success:hover { border-color: rgba(22,163,74,0.4)!important; color: var(--success)!important; }
+
+.tableFooter { padding: 12px 16px; font-size: 12px; color: var(--text-muted); }
+.emptyTable { padding: 60px 20px; text-align: center; color: var(--text-muted); font-size: 14px; }

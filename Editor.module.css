@@ -1,0 +1,54 @@
+/* ── Header ── */
+.header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; background: var(--bg-secondary); padding: 10px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border-gold); gap: 12px; }
+.headerLeft { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.headerRight { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.backBtn { background: none; border: 1px solid var(--border); color: var(--text-secondary); width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all var(--transition); flex-shrink: 0; }
+.backBtn:hover { border-color: var(--gold-border); color: var(--gold); }
+.nameInput { background: none; border: none; font-family: var(--font-cormorant); font-size: 22px; font-weight: 600; color: var(--text-primary); outline: none; border-bottom: 2px solid transparent; transition: border-color var(--transition); width: 280px; }
+.nameInput:focus { border-color: var(--gold); }
+.btnGold { display: inline-flex; align-items: center; gap: 7px; padding: 8px 16px; background: linear-gradient(135deg, var(--gold) 0%, #8B6914 100%); color: #060D1A; border: none; border-radius: var(--radius-sm); font-size: 13px; font-weight: 700; cursor: pointer; transition: all var(--transition); }
+.btnGold:hover:not(:disabled) { transform: translateY(-1px); }
+.btnGold:disabled { opacity: 0.6; cursor: not-allowed; }
+.btnGhost { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; background: none; border: 1px solid var(--border); color: var(--text-secondary); border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; cursor: pointer; transition: all var(--transition); }
+.btnGhost:hover { border-color: var(--gold-border); color: var(--text-primary); }
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Layout ── */
+.editorLayout { display: flex; height: calc(100vh - 188px); background: var(--bg-card); border-radius: var(--radius); border: 1px solid var(--border-gold); overflow: hidden; }
+
+/* ── Left panel ── */
+.leftPanel { width: 190px; background: var(--bg-sidebar); border-right: 1px solid var(--border); padding: 14px 12px; display: flex; flex-direction: column; gap: 0; overflow-y: auto; flex-shrink: 0; }
+.panelSection { margin-bottom: 20px; }
+.panelTitle { display: flex; align-items: center; gap: 6px; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); font-weight: 700; margin-bottom: 10px; }
+.elemBtn { display: flex; align-items: center; gap: 9px; padding: 9px 10px; background: none; border: none; color: var(--text-secondary); width: 100%; text-align: left; cursor: pointer; border-radius: var(--radius-sm); font-size: 13px; transition: all var(--transition); margin-bottom: 3px; }
+.elemBtn:hover { background: var(--gold-glow); color: var(--gold); }
+.phGrid { display: flex; flex-direction: column; gap: 5px; }
+.phBtn { padding: 6px 9px; background: var(--bg-secondary); border: 1px solid var(--border-gold); border-radius: 4px; font-size: 11px; color: var(--gold); cursor: pointer; text-align: left; text-transform: capitalize; transition: all var(--transition); }
+.phBtn:hover { background: var(--gold-dim); }
+
+/* ── Canvas area ── */
+.canvasArea { flex: 1; display: flex; flex-direction: column; overflow: hidden; background: #111827; position: relative; }
+.toolbar { height: 42px; background: var(--bg-secondary); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 12px; gap: 4px; flex-shrink: 0; }
+.toolBtn { width: 30px; height: 30px; background: none; border: none; color: var(--text-secondary); display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; transition: all var(--transition); }
+.toolBtn:hover { background: var(--gold-glow); color: var(--gold); }
+.toolActive { background: var(--gold-dim) !important; color: var(--gold) !important; }
+.toolSep { width: 1px; height: 20px; background: var(--border); margin: 0 4px; }
+.canvasLoader { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: var(--text-muted); font-size: 13px; z-index: 10; }
+.canvasWrapper { flex: 1; overflow: auto; display: flex; align-items: flex-start; justify-content: center; padding: 32px; transition: opacity 0.3s; }
+.canvasWrapper canvas { box-shadow: 0 8px 40px rgba(0,0,0,0.6); display: block; }
+
+/* ── Right properties panel ── */
+.propsPanel { width: 210px; background: var(--bg-sidebar); border-left: 1px solid var(--border); padding: 14px 12px; display: flex; flex-direction: column; gap: 0; overflow-y: auto; flex-shrink: 0; }
+.propSection { margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
+.propSection:last-child { border-bottom: none; }
+.propLabel { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); font-weight: 700; margin-bottom: 8px; }
+.propRow2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.propField { display: flex; flex-direction: column; gap: 4px; }
+.propField label { font-size: 10px; color: var(--text-muted); }
+.propField input[type="number"], .propField input[type="color"] { width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 4px; padding: 5px 6px; color: var(--text-primary); font-size: 12px; outline: none; }
+.propField input[type="color"] { padding: 2px 4px; height: 32px; cursor: pointer; }
+.propSelect { width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 4px; padding: 6px 8px; color: var(--text-primary); font-size: 12px; outline: none; }
+.slider { width: 100%; accent-color: var(--gold); cursor: pointer; }
+.deletePropBtn { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 9px; background: rgba(220,38,38,0.08); border: 1px solid rgba(220,38,38,0.2); border-radius: var(--radius-sm); color: var(--error); font-size: 12px; font-weight: 600; cursor: pointer; margin-top: 8px; transition: all var(--transition); }
+.deletePropBtn:hover { background: rgba(220,38,38,0.15); }

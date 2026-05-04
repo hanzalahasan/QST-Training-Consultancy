@@ -1,0 +1,104 @@
+.header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 28px; }
+.title { font-family: var(--font-cormorant); font-size: 32px; font-weight: 600; color: var(--text-primary); }
+.subtitle { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+
+/* Stepper */
+.stepper { display: flex; align-items: center; gap: 8px; margin-bottom: 28px; }
+.stepItem { display: flex; align-items: center; gap: 8px; }
+.stepNum {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  background: var(--bg-secondary); border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+.stepTitle { font-size: 13px; font-weight: 500; color: var(--text-muted); }
+.stepActive .stepNum { background: var(--gold-dim); border-color: var(--gold); color: var(--gold); }
+.stepActive .stepTitle { color: var(--gold); }
+.stepCompleted .stepNum { background: rgba(22,163,74,0.12); border-color: rgba(22,163,74,0.4); color: var(--success); }
+.stepCompleted .stepTitle { color: var(--success); }
+.stepSep { color: var(--text-muted); display: flex; }
+
+/* Dropzone */
+.container { max-width: 860px; }
+.dropzone {
+  border: 2px dashed var(--border-gold);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  padding: 70px 40px;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.dropzone:hover, .dragOver {
+  border-color: var(--gold);
+  background: var(--gold-glow);
+  transform: translateY(-2px);
+}
+.uploadIcon { color: var(--gold); margin: 0 auto 16px; display: block; opacity: 0.7; }
+.uploadTitle { font-family: var(--font-cormorant); font-size: 24px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px; }
+.uploadText { font-size: 13px; color: var(--text-secondary); margin-bottom: 12px; }
+.sampleHint { margin-top: 16px; font-size: 12px; color: var(--text-muted); background: var(--bg-secondary); display: inline-block; padding: 6px 14px; border-radius: 20px; }
+
+/* Mapping card */
+.mappingArea { }
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; }
+.cardHeader { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 20px; }
+.cardIcon { color: var(--gold); margin-top: 3px; flex-shrink: 0; }
+.cardTitle { font-family: var(--font-cormorant); font-size: 20px; font-weight: 600; color: var(--text-primary); }
+.cardSub { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.mappingGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-bottom: 24px; }
+.mapRow { display: flex; flex-direction: column; gap: 6px; }
+.mapLabel { font-size: 12px; font-weight: 600; color: var(--text-secondary); text-transform: capitalize; display: flex; align-items: center; gap: 4px; }
+.required { color: var(--error); }
+.mapSelect {
+  background: var(--bg-input); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 8px 10px;
+  font-size: 13px; color: var(--text-primary); outline: none; transition: border-color var(--transition);
+}
+.mapSelect:focus { border-color: var(--gold-border); }
+.mapped { border-color: rgba(22,163,74,0.4); }
+
+.previewTitle { font-size: 12px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+.tableWrapper { overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--border); margin-bottom: 20px; max-height: 220px; overflow-y: auto; }
+.previewTable { width: 100%; border-collapse: collapse; font-size: 12px; }
+.previewTable th { background: var(--bg-secondary); padding: 8px 12px; text-align: left; color: var(--text-muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; position: sticky; top: 0; }
+.previewTable td { padding: 8px 12px; border-top: 1px solid var(--border); color: var(--text-secondary); white-space: nowrap; }
+.previewTable tr:hover td { background: var(--bg-hover); }
+
+.errorBox {
+  display: flex; gap: 12px; align-items: flex-start;
+  background: rgba(220,38,38,0.08); border: 1px solid rgba(220,38,38,0.2);
+  border-radius: var(--radius-sm); padding: 14px; margin-bottom: 16px;
+  color: var(--error); font-size: 13px;
+}
+.errorBox ul { margin: 6px 0 0 16px; }
+.errorBox li { margin-top: 3px; }
+
+.actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px; }
+.btnGold {
+  display: inline-flex; align-items: center; gap: 7px; padding: 10px 20px;
+  background: linear-gradient(135deg, var(--gold) 0%, #8B6914 100%);
+  color: #060D1A; border: none; border-radius: var(--radius-sm);
+  font-size: 14px; font-weight: 700; cursor: pointer; transition: all var(--transition);
+}
+.btnGold:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(201,168,76,.4); }
+.btnGold:disabled { opacity: 0.6; cursor: not-allowed; }
+.btnGhost {
+  display: inline-flex; align-items: center; gap: 7px; padding: 10px 20px;
+  background: none; border: 1px solid var(--border); color: var(--text-secondary);
+  border-radius: var(--radius-sm); font-size: 14px; font-weight: 600; cursor: pointer; transition: all var(--transition);
+}
+.btnGhost:hover { border-color: var(--gold-border); color: var(--text-primary); }
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Success */
+.successArea { text-align: center; padding: 60px 20px; }
+.successIcon { color: var(--success); margin: 0 auto 20px; display: block; }
+.successTitle { font-family: var(--font-cormorant); font-size: 32px; font-weight: 700; color: var(--text-primary); margin-bottom: 12px; }
+.successText { font-size: 15px; color: var(--text-secondary); margin-bottom: 12px; }
+.successCount { font-size: 22px; color: var(--gold); }
+.dupeNote { color: var(--warning); }
+.dupeList { font-size: 12px; color: var(--text-muted); background: var(--bg-secondary); padding: 10px 16px; border-radius: var(--radius-sm); margin: 8px auto 24px; text-align: left; max-width: 500px; }
+.successActions { display: flex; gap: 12px; justify-content: center; margin-top: 28px; }

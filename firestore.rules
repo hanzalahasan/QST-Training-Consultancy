@@ -1,0 +1,51 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Helpers ─────────────────────────────────────────────
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // ── Users collection ─────────────────────────────────────
+    match /users/{uid} {
+      allow read:  if isSignedIn() && (request.auth.uid == uid || isAdmin());
+      allow write: if isAdmin() || (isSignedIn() && request.auth.uid == uid);
+    }
+
+    // ── Templates ─────────────────────────────────────────────
+    match /templates/{tplId} {
+      allow read:   if isSignedIn();
+      allow create: if isSignedIn();
+      allow update: if isSignedIn();
+      allow delete: if isAdmin();
+    }
+
+    // ── Certificates ──────────────────────────────────────────
+    // Public read for verification (no auth required for verify portal)
+    match /certificates/{certId} {
+      allow read:   if true;                         // Public verification
+      allow create: if isSignedIn();
+      allow update: if isSignedIn();                 // Revoke / restore
+      allow delete: if isAdmin();
+    }
+
+    // ── Import queue ──────────────────────────────────────────
+    match /import_queue/{docId} {
+      allow read:   if isSignedIn();
+      allow write:  if isSignedIn();
+    }
+
+    // ── App config / settings ─────────────────────────────────
+    match /config/{docId} {
+      allow read:  if isSignedIn();
+      allow write: if isAdmin();
+    }
+  }
+}
